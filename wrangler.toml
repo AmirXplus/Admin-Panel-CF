@@ -1,0 +1,21 @@
+name = "admin-panel-bot"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Daily automatic backup (UTC)
+[triggers]
+crons = ["0 20 * * *"]
+
+# D1 database  ->  npx wrangler d1 create admin-panel-bot-db
+[[d1_databases]]
+binding = "DB"
+database_name = "admin-panel-bot-db"
+database_id = "YOUR_D1_DATABASE_ID"
+
+# KV namespace  ->  npx wrangler kv namespace create KV
+[[kv_namespaces]]
+binding = "KV"
+id = "YOUR_KV_NAMESPACE_ID"
+
+# Secrets (set with `npx wrangler secret put <NAME>`):
+#   BOT_TOKEN, ADMIN_ID, GITHUB_OWNER, GITHUB_TOKEN, WEBHOOK_SECRET

@@ -1,0 +1,19 @@
+{
+  "name": "admin-panel-cloudflare",
+  "version": "1.0.0",
+  "description": "A serverless Telegram admin panel built with Cloudflare Workers, D1 and KV.",
+  "main": "src/index.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute admin-panel-bot-db --remote --file=./schema.sql",
+    "logs": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "author": "AmirXplus",
+  "license": "MIT"
+}
